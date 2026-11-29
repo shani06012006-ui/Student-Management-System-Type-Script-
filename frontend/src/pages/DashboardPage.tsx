@@ -23,7 +23,6 @@ import { useTheme } from "../context/ThemeContext";
 import { useDashboardStats } from "../hooks/useDashboardStats";
 import { chartTheme, STATUS_COLORS } from "../utils/chart";
 import { formatDate, formatMonth, gpaTone, initials, percent } from "../utils/format";
-import { Users as UsersIcon } from "lucide-react";
 
 function greeting(): string {
   const hour = new Date().getHours();
@@ -70,7 +69,7 @@ export function DashboardPage() {
     return (
       <div className="page">
         <EmptyState
-          icon={UsersIcon}
+          icon={Users}
           title="No students yet"
           description="Add your first student to start seeing analytics on this dashboard."
           action={
@@ -107,7 +106,7 @@ export function DashboardPage() {
             {new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}
           </p>
           <h1>
-            {greeting()}, {username} 
+            {greeting()}, {username}
           </h1>
           <p className="muted">Here is what is happening across your student body.</p>
         </div>
@@ -145,18 +144,13 @@ export function DashboardPage() {
           tone="info"
         />
       </div>
+      <br />
 
-      <div className="dash-row dash-row--wide">
+      {/* <div className="dash-row dash-row--wide">
         <Panel title="Enrollment trend" subtitle="New enrollments per month">
           <div className="chart chart--lg">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={enrollmentData} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="enrollFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={accentColor} stopOpacity={0.35} />
-                    <stop offset="100%" stopColor={accentColor} stopOpacity={0} />
-                  </linearGradient>
-                </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} vertical={false} />
                 <XAxis dataKey="month" tick={{ fill: ct.tick, fontSize: 12 }} axisLine={false} tickLine={false} />
                 <YAxis allowDecimals={false} tick={{ fill: ct.tick, fontSize: 12 }} axisLine={false} tickLine={false} />
@@ -167,7 +161,8 @@ export function DashboardPage() {
                   name="Enrollments"
                   stroke={accentColor}
                   strokeWidth={2.5}
-                  fill="url(#enrollFill)"
+                  fill={accentColor}
+                  fillOpacity={0.15}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -205,7 +200,7 @@ export function DashboardPage() {
             ))}
           </ul>
         </Panel>
-      </div>
+      </div> */}
 
       <div className="dash-row dash-row--equal">
         <Panel title="Students by department">

@@ -172,7 +172,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
         </button>
 
         <div className="topbar__menu-wrap">
-          <button
+          {/* <button
             type="button"
             className="icon-btn-round"
             aria-label="Notifications"
@@ -181,7 +181,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
           >
             <Bell size={18} />
             {notifications.length > 0 && <span className="notif-dot" />}
-          </button>
+          </button> */}
 
           {openMenu === "notifications" && (
             <div className="dropdown dropdown--right">
